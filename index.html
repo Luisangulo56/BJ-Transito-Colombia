@@ -2,25 +2,24 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BJ | Tránsito Colombia</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#edf3f8;color:#183047}
 header{background:#073b65;color:white;padding:24px 18px;text-align:center}
-header h1{margin:0;font-size:30px}
-header p{margin-bottom:0}
+header h1{margin:0;font-size:32px}
+header p{margin:10px 0}
 main{max-width:800px;margin:auto;padding:16px}
 section{background:white;padding:18px;margin:14px 0;border-radius:14px;box-shadow:0 2px 8px #0001}
-h2{font-size:20px;color:#073b65}
-input,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #aab9c8;border-radius:9px;font-size:16px}
-button{background:#075c9c;color:white;border:0;border-radius:9px;padding:12px 15px;margin:5px 4px 5px 0;font-size:15px;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid #f2aa30}
+h2{font-size:21px;color:#073b65}
+input{width:100%;padding:14px;margin:8px 0;border:1px solid #aab9c8;border-radius:9px;font-size:16px}
+button{background:#075c9c;color:white;border:0;border-radius:9px;padding:13px 16px;margin:6px 4px 6px 0;font-size:16px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid orange}
 .card{border-top:1px solid #ddd;padding:12px 0}
 .card h3{margin-bottom:6px}
 a{color:#075c9c}
-small{color:#526779}
-footer{text-align:center;padding:22px;color:#526779}
+footer{text-align:center;padding:20px;color:#526779}
 </style>
 </head>
 <body>
@@ -28,139 +27,66 @@ footer{text-align:center;padding:22px;color:#526779}
 <header>
 <h1>🇨🇴 BJ</h1>
 <p>Asistente de Tránsito Colombia</p>
-<small style="color:#dceaf6">Biblioteca jurídica y consulta vial</small>
+<small>Biblioteca jurídica y consulta vial</small>
 </header>
 
 <main>
-
 <section>
 <h2>🔎 Buscador BJ</h2>
-<input id="buscar" placeholder="Buscar casco, comparendo, radar, ley...">
-<button onclick="buscar()">🔍 Buscar</button>
-<button onclick="voz()">🎤 Hablar</button>
+<input id="buscar" type="search" placeholder="Buscar casco, comparendo, radar, ley...">
+<button type="button" id="btnBuscar">🔍 Buscar</button>
+<button type="button" id="btnVoz">🎤 Hablar</button>
 <p id="estado" aria-live="polite"></p>
 <div id="resultados"></div>
 </section>
 
 <section>
 <h2>📚 Biblioteca jurídica</h2>
-<p>Referencias iniciales para consultar en fuentes oficiales.</p>
+<p>Referencias iniciales de legislación colombiana.</p>
 <ul>
 <li>Ley 769 de 2002: Código Nacional de Tránsito Terrestre.</li>
-<li>Ley 2251 de 2022: disposiciones sobre seguridad vial.</li>
+<li>Ley 2251 de 2022: seguridad vial.</li>
 <li>Resolución 20223040045295 de 2022: compilación normativa de tránsito.</li>
 </ul>
-<p>Consulta las versiones vigentes y sus modificaciones.</p>
-<a href="https://www.suin-juriscol.gov.co/" target="_blank" rel="noopener">Consultar SUIN-Juriscol</a>
+<button type="button" data-tema="ley">Consultar leyes</button>
 </section>
 
 <section>
 <h2>⚖️ Gestor de comparendos</h2>
-<p>Organiza información sobre infracciones, procedimientos y recursos.</p>
-<button onclick="tema('comparendo')">Consultar comparendos</button>
+<p>Consulta información inicial sobre infracciones, procedimientos y recursos.</p>
+<button type="button" data-tema="comparendo">Consultar comparendos</button>
 </section>
 
 <section>
 <h2>🏍️ Motocicletas y cascos</h2>
-<p>Consulta temas de casco, documentos, circulación y equipos.</p>
-<button onclick="tema('casco')">Consultar motocicletas</button>
+<p>Consulta temas de casco, documentos y circulación.</p>
+<button type="button" data-tema="casco">Consultar motocicletas</button>
 </section>
 
 <section>
 <h2>🚔 Control vial paso a paso</h2>
-<p>Información orientativa sobre controles, documentos y dispositivos.</p>
-<button onclick="tema('control')">Consultar controles</button>
+<p>Información orientativa sobre controles y documentos.</p>
+<button type="button" data-tema="control">Consultar controles</button>
 </section>
 
 <section>
 <h2>📡 Dispositivos electrónicos</h2>
-<p>Radares, sonómetros, cámaras y otros equipos utilizados en controles viales.</p>
-<button onclick="tema('radar')">Consultar dispositivos</button>
+<p>Radares, sonómetros, cámaras y otros equipos.</p>
+<button type="button" data-tema="radar">Consultar dispositivos</button>
 </section>
 
 <section>
 <h2>🤖 Inteligencia artificial BJ</h2>
-<p>Integración pendiente. BJ todavía no genera respuestas jurídicas mediante IA.</p>
+<p>Integración pendiente. Esta versión todavía no ofrece respuestas generadas mediante inteligencia artificial.</p>
 </section>
 
 <section>
 <h2>🔗 Fuentes oficiales</h2>
-<p><a href="https://www.mintransporte.gov.co/" target="_blank" rel="noopener">Ministerio de Transporte</a></p>
-<p><a href="https://www.runt.gov.co/" target="_blank" rel="noopener">RUNT</a></p>
-<p><a href="https://www.suin-juriscol.gov.co/" target="_blank" rel="noopener">SUIN-Juriscol</a></p>
+<p><a href="https://www.mintransporte.gov.co/" target="_blank" rel="noopener noreferrer">Ministerio de Transporte</a></p>
+<p><a href="https://www.runt.gov.co/" target="_blank" rel="noopener noreferrer">RUNT</a></p>
+<p><a href="https://www.suin-juriscol.gov.co/" target="_blank" rel="noopener noreferrer">SUIN-Juriscol</a></p>
 </section>
 
-</main>
-
-<footer>BJ · Versión inicial 1.0</footer>
-
-<script>
-const datos=[
-{
-titulo:"Ley 769 de 2002",
-texto:"Código Nacional de Tránsito Terrestre. Consultar modificaciones y vigencia.",
-claves:"ley tránsito código comparendo infracción documentos",
-url:"https://www.suin-juriscol.gov.co/"
-},
-{
-titulo:"Ley 2251 de 2022",
-texto:"Disposiciones sobre seguridad vial. Verificar artículos aplicables.",
-claves:"ley seguridad vial motocicleta",
-url:"https://www.suin-juriscol.gov.co/"
-},
-{
-titulo:"Resolución 20223040045295 de 2022",
-texto:"Resolución Única Compilatoria en materia de Tránsito. Verificar actualizaciones.",
-claves:"resolución casco motocicleta dispositivos control",
-url:"https://www.mintransporte.gov.co/"
-},
-{
-titulo:"Comparendos",
-texto:"Consulta el procedimiento y la norma aplicable antes de presentar una solicitud o recurso.",
-claves:"comparendo multa infracción sanción recurso",
-url:"https://www.suin-juriscol.gov.co/"
-},
-{
-titulo:"Cascos para motociclistas",
-texto:"Consulta los requisitos técnicos y de uso del casco en la normativa vigente.",
-claves:"casco moto motocicleta protección",
-url:"https://www.mintransporte.gov.co/"
-},
-{
-titulo:"Control vial",
-texto:"Verifica las facultades de la autoridad, los documentos exigibles y el procedimiento aplicable.",
-claves:"control agente tránsito documentos licencia soat tecnomecánica",
-url:"https://www.suin-juriscol.gov.co/"
-},
-{
-titulo:"Equipos de medición",
-texto:"Consulta las reglas aplicables a radares, sonómetros y demás equipos de control.",
-claves:"radar velocidad sonómetro cámara profundímetro dispositivos",
-url:"https://www.mintransporte.gov.co/"
-}
-];
-
-function buscar(){
-const q=document.getElementById("buscar").value.trim().toLowerCase();
-const caja=document.getElementById("resultados");
-const estado=document.getElementById("estado");
-caja.replaceChildren();
-
-if(!q){
-estado.textContent="Escribe un tema para buscar.";
-return;
-}
-
-const encontrados=datos.filter(d=>
-(d.titulo+" "+d.texto+" "+d.claves).toLowerCase().includes(q)
-);
-
-estado.textContent=encontrados.length+" resultado(s).";
-
-encontrados.forEach(d=>{
-const card=document.createElement("div");
-card.className="card";
-const titulo=document.createElement("h3");
-titulo.textContent=d.titulo;
-const texto=document.createElement("p");
-texto.text
+<section>
+<h2>ℹ️ Aviso importante</h2>
+<p>Esta biblioteca es una versión inicial. Las referencias no constituyen asesoría jurídica ni garantizan vigencia normativa. Verifica artículos, modificaciones y procedimientos en
