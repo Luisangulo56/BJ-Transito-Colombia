@@ -90,3 +90,98 @@ footer{text-align:center;padding:20px;color:#526779}
 <section>
 <h2>ℹ️ Aviso importante</h2>
 <p>Esta biblioteca es una versión inicial. Las referencias no constituyen asesoría jurídica ni garantizan vigencia normativa. Verifica artículos, modificaciones y procedimientos en
+</section>
+</main>
+<footer>BJ · Versión reparada 1.3</footer>
+
+<script>
+const datos = [
+{titulo:"Ley 769 de 2002",claves:"ley tránsito código comparendo",texto:"Código Nacional de Tránsito Terrestre."},
+{titulo:"Ley 2251 de 2022",claves:"ley seguridad vial",texto:"Disposiciones sobre seguridad vial."},
+{titulo:"Resolución 20223040045295 de 2022",claves:"resolución casco motocicleta",texto:"Compilación normativa de tránsito."},
+{titulo:"Comparendos",claves:"comparendo multa infracción sanción recurso",texto:"Información sobre comparendos y procedimientos."},
+{titulo:"Cascos para motociclistas",claves:"casco moto motocicleta",texto:"Requisitos de uso del casco."},
+{titulo:"Control vial",claves:"control agente documentos licencia soat",texto:"Información sobre controles viales."},
+{titulo:"Equipos de medición",claves:"radar velocidad sonómetro cámara",texto:"Dispositivos utilizados en controles viales."}
+];
+
+function buscar(){
+const entrada=document.getElementById("buscar");
+const caja=document.getElementById("resultados");
+const estado=document.getElementById("estado");
+
+const q=entrada.value.trim().toLowerCase();
+caja.innerHTML="";
+
+if(!q){
+estado.textContent="Escribe un tema para buscar.";
+return;
+}
+
+const encontrados=datos.filter(d=>
+(d.titulo+" "+d.claves+" "+d.texto)
+.toLowerCase().includes(q)
+);
+
+estado.textContent=encontrados.length+" resultado(s) encontrados.";
+
+encontrados.forEach(d=>{
+const card=document.createElement("div");
+card.className="card";
+
+const titulo=document.createElement("h3");
+titulo.textContent=d.titulo;
+
+const texto=document.createElement("p");
+texto.textContent=d.texto;
+
+card.append(titulo,texto);
+caja.appendChild(card);
+});
+}
+
+function tema(palabra){
+document.getElementById("buscar").value=palabra;
+buscar();
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function voz(){
+const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+const estado=document.getElementById("estado");
+
+if(!R){
+estado.textContent="Reconocimiento de voz no disponible.";
+return;
+}
+
+const r=new R();
+r.lang="es-CO";
+
+r.onresult=function(e){
+document.getElementById("buscar").value=e.results[0][0].transcript;
+buscar();
+};
+
+r.onerror=function(){
+estado.textContent="No se pudo reconocer la voz.";
+};
+
+try{
+r.start();
+}catch(e){
+estado.textContent="No se pudo activar el micrófono.";
+}
+}
+
+document.getElementById("btnBuscar").addEventListener("click",buscar);
+document.getElementById("btnVoz").addEventListener("click",voz);
+
+document.querySelectorAll("[data-tema]").forEach(b=>{
+b.addEventListener("click",function(){
+tema(this.dataset.tema);
+});
+});
+</script>
+</body>
+</html>
